@@ -2,6 +2,7 @@ import * as SQLite from 'expo-sqlite';
 import { DB_NAME } from './migrations';
 import type { SqlDatabase, SqlRunResult } from './types';
 import { migrateDatabase } from './migrate';
+import { seedDemoPartiesIfEmpty } from './demoSeed';
 
 let dbPromise: Promise<SqlDatabase> | null = null;
 
@@ -57,6 +58,7 @@ export async function getDatabase(): Promise<SqlDatabase> {
       const native = await SQLite.openDatabaseAsync(DB_NAME);
       const db = new ExpoSqlDatabase(native);
       await migrateDatabase(db);
+      await seedDemoPartiesIfEmpty(db);
       return db;
     })();
   }
